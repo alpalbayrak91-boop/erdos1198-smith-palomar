@@ -1,0 +1,168 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1198: a 2-colouring of ℕ with no infinite monochromatic sums-of-products system"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of Erdos1198.erdos_1198 from
+    google-deepmind/formal-conjectures (tagged `research solved` there, with a
+    `sorry` body): there is a 2-colouring of ℕ such that no strictly increasing
+    positive sequence a_1 < a_2 < ... has all non-trivial expressions
+    Σ_j Π_{i ∈ S_j} a_i (pairwise disjoint non-empty finite index sets S_j,
+    excluding single terms a_i) of one colour. This answers Erdős's question
+    negatively, as shown by Smith (1995). The proof constructs an explicit
+    colouring from binary digit data, following the treatment of Smith's
+    theorem in Hindman and Strauss's monograph.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75", "54D80"]
+
+sources:
+  - title: "Partitions and (m and n) sums of products"
+    authors:
+      - "Gregory L. Smith"
+    id: "doi:10.1016/0097-3165(95)90029-2"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 72 (1995), 77-94"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Shows that the answer to Erdős's question is negative. The Lean proof
+      follows the presentation of this result for m = 2 in Chapter 17 of
+      Hindman and Strauss.
+  - title: "Algebra in the Stone-Čech Compactification: Theory and Applications (2nd edition)"
+    authors:
+      - "Neil Hindman"
+      - "Dona Strauss"
+    id: "doi:10.1515/9783110258356"
+    type: "book"
+    location: "De Gruyter Textbook, Walter de Gruyter (2012), Chapter 17"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Source of the ultrafilter argument formalized here: Ellis idempotents in
+      (βℕ, ·), finite-product and sums-of-two-products systems inside members
+      of an idempotent, and the explicit colouring by the 2-adic valuation and
+      the position of the leading binary digit.
+  - title: "Finite sums from sequences within cells of a partition of N"
+    authors:
+      - "Neil Hindman"
+    id: "doi:10.1016/0097-3165(74)90023-5"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 17 (1974), 1-11"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Hindman's finite sums theorem, the case of singleton index sets; not formalized here."
+  - title: "Erdős Problem 1198"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/1198"
+    type: "other"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Problem statement and references."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/1198.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the unproved target statement
+      Erdos1198.erdos_1198.
+  - id: "https://github.com/plby/lean-proofs/blob/5c041624ba26288f1867cd6717210b4935ba6ad6/src/latest/ErdosProblems/Erdos1198.lean"
+    relationship: "independent"
+    note: >-
+      Earlier independent Lean 4 proof of the same negative answer
+      (Erdos1198.not_erdos_1198), stated with Finset-indexed blocks rather than
+      the Fin k-indexed formulation of formal-conjectures. No code was copied.
+
+status:
+  scope: >-
+    Proved: Erdos1198.erdos_1198, the negation of "for every c : ℕ → Fin 2
+    there are a strictly increasing a with 0 < a 0 and a colour such that
+    every admissible non-trivial sum of products has that colour", in the
+    exact formal-conjectures formulation. Not formalized: Hindman's theorem
+    (erdos_1198.variants.hindman).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1198.erdos_1198"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)", "Claude (Anthropic)"]
+      framework: "AlpLab Cloud Agent Hub, Google Antigravity, and Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean 4 proof against Mathlib, ported it to the
+        Lean module system on Lean v4.37.0-rc1 with narrow Mathlib imports,
+        and checked Solution against Challenge with lake comparator across
+        Lean's default kernel, NanoDa and con-ron. An independent agent re-ran
+        lake comparator in a clean project before submission. No human edited
+        the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures and to package
+        long proofs as standalone repositories with exact upstream statement
+        fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agents and mechanically checked by Lean, NanoDa and con-ron.
+    The human maintainer directed the work and is responsible for this
+    repository, but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from the
+    upstream file at commit 8d74a57aadafa82413b97f04af34c2b363427eef,
+    importing narrow Mathlib modules instead of FormalConjecturesUtil. The
+    formal statement quantifies over finitely many pairwise disjoint
+    non-empty index sets S : Fin k → Finset ℕ with k ≥ 1 and excludes only the
+    case k = 1 with a singleton block, matching the informal problem.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement compared with the upstream file by normalized text. lake
+    comparator from Lean v4.37.0-rc1 accepted Solution against Challenge with
+    Lean's default kernel, NanoDa and con-ron, permitting only propext,
+    Classical.choice and Quot.sound. No human line-by-line proof review has
+    been performed.
+
+alignment:
+  namespaces:
+    - "Erdos1198"
+  statements:
+    - source: "Smith (1995), negative answer to Erdős's question, as stated in FormalConjectures/ErdosProblems/1198.lean"
+      lean: "Erdos1198.erdos_1198"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Gregory L. Smith, Neil Hindman and Dona Strauss; Paul Erdős;
+  Thomas Bloom's erdosproblems.com; plby/lean-proofs for an earlier independent
+  formalization; google-deepmind/formal-conjectures for the target statement.
